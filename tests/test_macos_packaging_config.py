@@ -28,3 +28,15 @@ def test_dmg_script_validates_architecture_and_mounts_image() -> None:
     assert "hdiutil detach" in script
     assert "ditto -c -k --sequesterRsrc --keepParent" in script
     assert "shasum -a 256" in script
+
+
+def test_workflow_uses_native_apple_silicon_runner() -> None:
+    workflow = (ROOT / ".github/workflows/build-macos-arm64.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "runs-on: macos-14" in workflow
+    assert "python-version: '3.11'" in workflow
+    assert "uname -m" in workflow
+    assert "arm64" in workflow
+    assert "actions/upload-artifact@v4" in workflow
+    assert "if-no-files-found: error" in workflow
