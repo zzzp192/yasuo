@@ -1,58 +1,48 @@
-# TIFF Compressor
+# 育材堂电镜助手 / TIFF Compressor
 
-A Python-based tool for compressing electron microscopy TIFF files with a user-friendly GUI.
+[![Build Apple Silicon](https://github.com/zzzp192/yasuo/actions/workflows/build-macos-arm64.yml/badge.svg)](https://github.com/zzzp192/yasuo/actions/workflows/build-macos-arm64.yml)
 
-## Features
+用于批量压缩电镜 TIFF/JPG 图像的桌面工具，支持拖放、JPEG/WebP/PNG 输出、压缩质量设置、降噪和批量处理。
 
-- Drag & drop support for files and folders
-- Multiple output formats (JPEG, WebP, PNG)
-- Adjustable compression quality
-- Batch processing
-- Option to preserve original files
-- Preview before/after file sizes
+## Apple Silicon 版本
 
-## Requirements
+项目通过 GitHub Actions 在原生 Apple Silicon runner 上构建，支持 M1、M2、M3、M4 及后续 M 系列芯片，不依赖 Rosetta。
 
-- Python 3.8+
-- See requirements.txt for dependencies
+构建产物包括：
 
-## Installation
+- `育材堂电镜助手-apple-silicon.dmg`
+- `育材堂电镜助手-apple-silicon.zip`
+- 对应的 SHA-256 校验文件
+
+当前版本未使用 Apple Developer 证书签名或公证。请参阅 [macOS 安装说明](docs/macos安装说明.md)完成首次启动。
+
+### 下载构建产物
+
+1. 打开 [Build Apple Silicon](https://github.com/zzzp192/yasuo/actions/workflows/build-macos-arm64.yml) 页面。
+2. 进入最新一个绿色成功的构建。
+3. 在页面底部的 **Artifacts** 区域下载 `育材堂电镜助手-apple-silicon-…`。
+4. 解压下载的 artifact，再使用 DMG 或 ZIP 中的应用。
+
+## 从源码运行
+
+需要 Python 3.8 或更高版本：
 
 ```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
+## Apple Silicon 云端打包
+
+工作流位于 `.github/workflows/build-macos-arm64.yml`，推送到 `main`、推送 `v*` 标签或手动运行工作流时会构建。完整过程包含测试、Python 编译检查、arm64 架构检查、DMG 挂载验证和 SHA-256 校验值生成。
+
 ## Project Structure
 
+```text
+main.py                         Application entry point
+src/gui/main_window.py          PySide6 desktop interface
+src/core/compressor.py          Image compression logic
+src/core/file_handler.py        File discovery and path handling
+packaging/macos/                Apple Silicon packaging files
+tests/                          Automated smoke and contract tests
 ```
-tiff-compressor/
-├── main.py                 # Application entry point
-├── requirements.txt        # Python dependencies
-├── src/
-│   ├── __init__.py
-│   ├── gui/
-│   │   ├── __init__.py
-│   │   └── main_window.py  # Main GUI window
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── compressor.py   # Image compression logic
-│   │   └── file_handler.py # File operations
-│   └── utils/
-│       ├── __init__.py
-│       └── config.py       # Configuration settings
-└── output/                 # Default output directory
-```
-
-## Future Enhancements
-
-- Batch processing with progress tracking
-- Image format conversion
-- Metadata preservation options
-- Custom compression profiles
-- Command-line interface
