@@ -37,6 +37,7 @@ def test_workflow_uses_native_apple_silicon_runner() -> None:
         encoding="utf-8"
     )
     assert "runs-on: macos-14" in workflow
+    assert "- macos-arm64" in workflow
     assert "python-version: '3.11'" in workflow
     assert "uname -m" in workflow
     assert "arm64" in workflow
