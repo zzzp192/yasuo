@@ -1,13 +1,17 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from pathlib import Path
+
 from PyInstaller.utils.hooks import collect_all
 
 
 cv2_datas, cv2_binaries, cv2_hiddenimports = collect_all('cv2')
+PROJECT_ROOT = Path(SPECPATH).parents[1]
+ICON_PATH = PROJECT_ROOT / 'build' / 'macos' / 'icon.icns'
 
 a = Analysis(
-    ['main.py'],
-    pathex=['.'],
+    [str(PROJECT_ROOT / 'main.py')],
+    pathex=[str(PROJECT_ROOT)],
     binaries=cv2_binaries,
     datas=cv2_datas,
     hiddenimports=cv2_hiddenimports,
@@ -36,7 +40,7 @@ exe = EXE(
     target_arch='arm64',
     codesign_identity=None,
     entitlements_file=None,
-    icon='build/macos/icon.icns',
+    icon=str(ICON_PATH),
 )
 
 coll = COLLECT(
@@ -51,7 +55,7 @@ coll = COLLECT(
 app = BUNDLE(
     coll,
     name='育材堂电镜助手.app',
-    icon='build/macos/icon.icns',
+    icon=str(ICON_PATH),
     bundle_identifier='com.yucaitang.emassistant',
     info_plist={
         'CFBundleDisplayName': '育材堂电镜助手',

@@ -6,6 +6,8 @@ ROOT = Path(__file__).parents[1]
 
 def test_spec_builds_arm64_app_bundle() -> None:
     spec = (ROOT / "packaging/macos/育材堂电镜助手.spec").read_text(encoding="utf-8")
+    assert "Path(SPECPATH).parents[1]" in spec
+    assert "PROJECT_ROOT / 'main.py'" in spec
     assert "target_arch='arm64'" in spec
     assert "BUNDLE(" in spec
     assert "icon.icns" in spec
