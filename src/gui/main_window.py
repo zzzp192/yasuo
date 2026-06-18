@@ -48,6 +48,7 @@ from ..utils.config import (
     WINDOW_SIZE,
     WINDOW_TITLE,
 )
+from ..utils.platform_ui import FONT_FAMILY, platform_subtitle
 
 
 class WorkerSignals(QObject):
@@ -232,7 +233,7 @@ class CompressorWindow(QMainWindow):
         title_box = QVBoxLayout()
         title = QLabel('图像压缩工作台')
         title.setObjectName('appTitle')
-        subtitle = QLabel('面向 Windows 11 的 TIFF/JPG 批量压缩，JPG 默认保护文字清晰度')
+        subtitle = QLabel(platform_subtitle())
         subtitle.setObjectName('appSubtitle')
         title_box.addWidget(title)
         title_box.addWidget(subtitle)
@@ -378,7 +379,7 @@ class CompressorWindow(QMainWindow):
         self.setStyleSheet(
             """
             QWidget {
-                font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+                font-family: __FONT_FAMILY__;
                 font-size: 13px;
                 color: #020617;
             }
@@ -467,7 +468,7 @@ class CompressorWindow(QMainWindow):
                 border-radius: 5px;
                 background: #0369A1;
             }
-            """
+            """.replace('__FONT_FAMILY__', FONT_FAMILY)
         )
 
     def _create_message_box(
